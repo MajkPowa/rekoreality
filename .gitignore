@@ -17,3 +17,8 @@ tmp/
 .cache/
 __pycache__/
 *.py[cod]
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+/server/wrangler.json

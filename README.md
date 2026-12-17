@@ -1,110 +1,97 @@
-# REKOREALITY
+# RekoReality
 
-Statický web v češtině pro rekonstrukci domu před prodejem a nabídku dokončených nemovitostí. Bez frameworku; výsledné HTML je uložené v repozitáři a hosting nevyžaduje build.
+Český web pro majitele starších domů, kteří zvažují rekonstrukci před prodejem. Obsahuje i samostatnou cestu pro makléře, galerii realizací a poradnu. V repozitáři je 17 hotových stránek. Web běží na [GitHub Pages](https://majkpowa.github.io/rekoreality/). [Poptávky](https://majkpowa.github.io/rekoreality/poptavka.html) přijímá samostatná serverová část v Cloudflare Workers.
 
-[Veřejný náhled na GitHub Pages](https://majkpowa.github.io/rekoreality/)
+[Náhled na počítači](output/redesign-2026-12-17/desktop.jpg) · [Náhled na mobilu](output/redesign-2026-12-17/mobil.jpg) · [Celá úvodní stránka](output/redesign-2026-12-17/uvod.jpg) · [Průzkum publika a šesti služeb](docs/pruzkum.md) · [Rozbor sedmi referencí z Refero](docs/design.md)
 
-## Lokální náhled
+## Lokální spuštění
 
 ```powershell
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Otevřete `http://127.0.0.1:4173/`. Pro písmo Manrope je potřeba připojení; bez něj se použije systémové písmo.
+Otevřete [lokální náhled](http://127.0.0.1:4173/). Obrázky, písmo DM Sans, video a všechny skripty se načítají ze stejného webu. **Ruční odeslání i z lokálního náhledu na portu 4173 ukládá skutečnou poptávku.** Pro ověření bez odesílání použijte automatické testy níže.
 
-## Stránky a dvě cesty návštěvníka
+## Cesty návštěvníků
 
-- `index.html`: nejprve služba rekonstrukce před prodejem, hned poté aktuální nabídka dvou nemovitostí; dále průběh spolupráce, modelové vypořádání a poradna.
-- `nemovitosti.html`: přehled aktuální nabídky s fotografiemi, lokalitou, dispozicí, plochou, cenou a jednoduchým výběrem domů či bytů.
-- `nemovitosti/hlinsko-kouty.html` a `nemovitosti/byt-karlstejn.html`: detail nemovitosti, galerie osmi fotografií, cena, parametry a přímý odkaz na konkrétní inzerát na Sreality.cz.
-- `poptavka.html`: jediná společná žádost; tři povinné údaje, souhlas a nepovinné podrobnosti. Vstup `?role=agent` předvybere makléře.
-- `jak-to-funguje.html`: tři fáze a informace potřebné před podpisem.
-- `pro-majitele.html`: přínosy, rozhodování, zástava a vhodnost domu.
-- `pro-maklere.html`: rozdělení rolí a odkaz na společnou žádost.
-- `kalkulacka.html`: samostatný volitelný propočet. Není podmínkou žádosti.
-- `faq.html`: otázky po tématech s hledáním bez diakritiky; odpovědi lze otevřít i bez JavaScriptu.
-- `poradna/`: šest článků o rozhodování před prodejem, výběru oprav, přípravě nabídky, rozpočtu, dokumentech a dědictví.
+- Na [úvodu](index.html) lze porovnat stav domu před opravou a po ní, pustit si 40sekundový modelový příběh nebo rovnou začít žádost. Srovnání lze ovládat dotykem i klávesnicí. Video má pod přehrávačem textovou verzi.
+- Tři kroky ukazují, kdo schvaluje rozpočet, hradí práce a rozhoduje o prodeji. Podrobnosti jsou v [postupu](jak-to-funguje.html), na stránkách [pro majitele](pro-majitele.html) a [pro makléře](pro-maklere.html) i v [častých otázkách](faq.html).
+- Model na úvodu předá zvolenou cenu přes parametr `cena` do [kalkulačky](kalkulacka.html). Návštěvník si může upravit hodnotu domu, opravy i prodejní náklady. Výpočet je přístupný bez zadání kontaktu.
+- [Žádost](poptavka.html) začíná obcí. Ve druhém kroku se doplňuje jméno, telefon a souhlas s kontaktováním. Odkaz s `?role=agent` předvolí makléře. Po uložení se zobrazí číslo poptávky, poslední tři číslice telefonu a postup od zpětného hovoru k případné prohlídce.
+- [Realizace](nemovitosti.html) mají filtr, dva detaily s galeriemi a přímé odkazy na původní inzeráty. Poptávka kupujícího směřuje k inzerentovi. [Poradna](poradna/index.html) obsahuje šest článků k rozhodování před prodejem a odkazy na zdroje.
 
-Majitel, který chce připravit vlastní dům k prodeji, pokračuje tlačítkem „Posoudit můj dům“ na krátkou ukázkovou žádost. Zájemce o koupi otevře detail nabídky a tlačítkem „Domluvit prohlídku“ přejde na její původní inzerát na Sreality.cz. Tento odkaz je označený jako přechod na externí web; prohlídky se nevyřizují přes demo formulář REKO.
+## Příjem poptávek
 
-Staré adresy `kalkulacka.html#formular`, `pro-majitele.html#krok-za-krokem`, `#zastava`, `#kdy-ne` a `pro-maklere.html#intake` zůstávají použitelné.
+Oprávněný uživatel Cloudflare otevře v D1 databázi `rekoreality-poptavky`, zvolí Studio a tabulku `poptavky`. Nejnovější záznamy jsou nahoře při seřazení podle `prijato_utc` sestupně. Každý začíná stavem „Nová“. Po zavolání lze stav v tabulce upravit. **Příchozí poptávky kontrolujte pravidelně. E-mailová upozornění nejsou zapnutá.**
 
-## Vzhled a média
+[Server](server/index.js) přijímá pouze JSON na `POST /api/poptavky`. Ověří původ, velikost, povinná pole, telefon a souhlas, omezuje četnost pokusů a hlídá skryté pole proti automatům. Telefon bez předvolby ukládá s +420. Čtení ani výpis záznamů nemá veřejnou adresu. Skript neukládá osobní údaje do URL ani do úložiště prohlížeče. Neposílejte obsah tabulky do veřejného repozitáře.
 
-Vzhled používá Manrope, bílé plochy, zelené akce, čitelné parametry a skutečné fotografie. Současný společný systém a katalog jsou v `assets/css/estate.css`; vzhled stránek služby sjednocuje `service-pages.css`. Tyto soubory navazují na základní `style.css` a `premium.css`. Formulář má také `request.css`, kalkulačka `calculator.css` a poradna `journal.css`.
+Potvrzení se zobrazí po úspěšné transakci. Při ztrátě spojení lze stejný formulář znovu odeslat se stejným identifikátorem. Denní úloha odstraňuje z aktivní tabulky záznamy po 90 dnech od přijetí. Změny této lhůty a účelu zpracování promítněte i do [informací u formuláře](poptavka.html#soukromi).
 
-Sdílené menu zajišťuje `assets/js/main.js`, filtrování nabídky a zvětšování fotografií `estate.js`, výběr situace a hledání v otázkách `ui.js`. Formulář a kalkulačka mají vlastní skripty. Bez JavaScriptu zůstávají nabídky i odkazy na fotografie dostupné.
+Na webu je uvedena značka REKO Reality. Úplnou identifikaci provozovatele, přímý kontakt, smluvní a reklamační podmínky je třeba doplnit z ověřených podkladů. Právní, účetní a daňové nastavení zamýšlené služby včetně zástavy a DPH vyžaduje samostatné posouzení.
 
-Fotografie dvou nemovitostí jsou v `assets/img/properties/`, včetně variant o šířce 768 px. Pocházejí z inzerátů dodaných zadavatelem, který nemovitosti označil jako dokončené realizace REKO Reality. Nejde o AI ilustrace. Zdroj, datum ověření a rozsah úprav uvádí [assets/img/properties/CREDITS.md](assets/img/properties/CREDITS.md); přesné URL, rozměry a popisky jsou v `content/properties.json`. Vodoznaky fotografií zůstaly zachované. Web nepřisuzuje původní prodejce týmu REKO ani nevymýšlí cenu před rekonstrukcí, délku prací či dosažené zhodnocení.
+### Nasazení serverové části
 
-Starší AI ilustrace, SVG a `houses3d*.js` zůstávají v repozitáři jako historické zdroje. Současné stránky je nepoužívají; původ ilustrací dokumentuje [assets/img/IMAGE-CREDITS.md](assets/img/IMAGE-CREDITS.md).
+Na vývojovém počítači je lokální konfigurace `server/wrangler.json`. Při práci z nové kopie ji vytvořte ze `server/wrangler.example.json` a vložte identifikátor existující D1 databáze ze správy Cloudflare. Použijte přihlášený účet provozovatele a Node.js 22.19 nebo novější. Před nasazením ověřte název služby a cílovou databázi. Po změně domény upravte také seznam povolených zdrojů a cílovou adresu formuláře.
 
-## Úpravy a generování webu
+```powershell
+npx --yes wrangler@4.175.0 d1 migrations apply DB --local --config server/wrangler.json
+npx --yes wrangler@4.175.0 dev --local --config server/wrangler.json --ip 127.0.0.1 --port 8793
+# V dalším terminálu
+python dev/check_poptavky.py
+npx --yes wrangler@4.175.0 deploy --dry-run --config server/wrangler.json
+npx --yes wrangler@4.175.0 d1 migrations apply DB --remote --config server/wrangler.json
+npx --yes wrangler@4.175.0 deploy --config server/wrangler.json
+```
 
-Data nabídek upravujte v `content/properties.json`, obsah článků v `content/articles/*.json`. Hlavní stránku, katalog, detaily a společnou navigaci spravuje `scripts/build_site.py`; články generuje `scripts/build_articles.py`.
+### Výpočet
 
-Po změně zdrojů spusťte z kořene repozitáře:
+Společná funkce [assets/js/model.js](assets/js/model.js) odečte od prodejní ceny původní hodnotu domu, investici a náklady prodeje. Odměna REKO v modelu odpovídá 40 % z kladného rozdílu. Při nulovém nebo záporném rozdílu je odměna nulová a náklady na opravy se stále vracejí. Majiteli zbývá prodejní cena po odečtení investice, nákladů prodeje a odměny. Výsledek může být nižší než výchozí hodnota. Výpočet nezahrnuje daně, hypotéku ani další individuální náklady.
+
+Poměr 60 ku 40 a čísla z příběhu jsou příklady. Při jejich změně upravte také pevné částky v šabloně, kalkulačce, videu, přepisu, testech a příslušných textech. Skutečné výsledky realizací lze zveřejnit po doložení nákladů a prodejních cen.
+
+### Fotografie a video
+
+[Nové ilustrace a jejich zadání](assets/media/README.md) doprovázejí modelové situace. Podklady pro lokální sestavení [videa](assets/media/pribeh.mp4) jsou v [dev/pribeh.py](dev/pribeh.py). Příkaz `python dev/pribeh.py --preview` připraví ukázkové snímky. Bez volby `--preview` přepíše výsledné video. Je potřeba Playwright pro Python, Chromium a FFmpeg.
+
+Fotografie skutečných nemovitostí v Hlinsku a Karlštejně pocházejí z dodaných inzerátů. [Původ fotografií](assets/img/properties/CREDITS.md) a [data nemovitostí](content/properties.json) zachovávají jejich zdroje. Nabídkové ceny odpovídají údajům z 6. října 2026. Aktuální cenu a dostupnost je potřeba ověřit u inzerenta. Při aktualizaci změňte v datech i `verifiedAt`. Datum u cen se generuje z tohoto pole.
+
+## Úpravy webu
+
+| Co upravit | Zdroj |
+|---|---|
+| Navigace, patička, logo, metadata a cesty k souborům | `scripts/layout.py` a `assets/img/favicon.svg` |
+| Úvod, porovnání, video a krátký propočet | `scripts/home.py`, `assets/css/home.css` a `assets/js/home.js` |
+| Katalog a detaily | `content/properties.json`, `scripts/build_site.py` a soubory `estate.css`, `estate.js` |
+| Obsah šesti stránek služby | Prvek `main` přímo v HTML. Hlavičku a patičku obnovuje `scripts/services.py`. |
+| Poradna a sitemap | `content/articles/*.json` a `scripts/build_articles.py` |
+| Společné styly a mobilní menu | `assets/css/site.css`, `assets/fonts/` a `assets/js/main.js` |
+
+Po úpravě zdrojů spusťte z kořene repozitáře následující příkaz a uložte i nově vygenerované soubory.
 
 ```powershell
 python scripts/build_site.py --all
 ```
 
-Příkaz vygeneruje úvod, katalog a oba detaily, sjednotí navigaci a patičku stránek služby, obnoví poradnu a sitemapu. Do commitu patří zdrojové i vygenerované soubory. Texty stránek služby se upravují v příslušném HTML; jejich navigaci a patičku následující generování přepíše společnou šablonou. Pro lokální generování stačí Python a jeho standardní knihovna; GitHub Pages spouští pouze hotové soubory.
+Stačí standardní knihovna Pythonu. Stránky služby upravujte uvnitř `<main id="main-content">`. U článků při podstatné aktualizaci přidejte `dateModified` ve formátu `YYYY-MM-DD` a zachovejte `datePublished`.
 
-Při změně nabídky ověřte cenu, dostupnost, parametry a cílový inzerát. Aktualizujte `verifiedAt` v datech i viditelná data ověření v šablonách `build_site.py`, která jsou nyní nastavená na 6. října 2026. Současná šablona počítá se dvěma nabídkami; rozšíření katalogu vyžaduje také upravit počty a výběr související nemovitosti v generátoru.
+## Ověření
 
-## Formulář je ukázka
+S běžícím lokálním serverem lze spustit kontroly navigace, odkazů, obrázků, strukturovaných dat, typografie a interakcí. Testy webu nahrazují odpověď serveru a blokují odesílání do skutečné databáze. Výchozí test potřebuje nainstalovaný Chrome a balíček Playwright. Pro kontrolu přístupnosti použijte i volitelný balíček axe-core.
 
-**Žádost se nikam neodesílá.** Formulář to oznamuje před vyplněním i po kontrole údajů. Nezobrazuje falešné potvrzení přijetí. Klientská validace kontroluje prázdné hodnoty, obec, jméno, e-mail nebo telefon a souhlas. První chybné pole získá fokus, chyby mají vazby ARIA a textový souhrn. Nepovinné údaje nejsou podmínkou pokračování. Bez JavaScriptu zůstává tlačítko vypnuté.
-
-Osobní údaje se neukládají do localStorage, cookies ani na server. Zůstávají v aktuálním formuláři a lze je vymazat. Pro ostré použití je nutné připojit server/CRM, zavést validaci i na serveru a skutečné úspěšné/chybové stavy. Až poté je možné změnit demo texty a povolit skutečné odesílání.
-
-## Modelový výpočet
-
-```text
-hodnota navíc = prodejní cena − původní hodnota − investice − náklady prodeje
-podíl REKO = 40 % z kladné hodnoty navíc
-majiteli zbývá = původní hodnota + hodnota navíc − podíl REKO
+```powershell
+python -m pip install playwright
+npm.cmd install --prefix tmp/redesign axe-core
+python dev/check_site.py --axe tmp/redesign/node_modules/axe-core/axe.min.js
+python -m playwright install firefox webkit
+python dev/check_site.py --engine firefox --flows-only
+python dev/check_site.py --engine webkit --flows-only
 ```
 
-Výchozí model: původní hodnota 3 800 000 Kč, investice 900 000 Kč, prodej 6 000 000 Kč, náklady prodeje 3,7 % (222 000 Kč). Hodnota navíc je 1 078 000 Kč; majiteli zbývá **4 446 800 Kč**, REKO má podíl 431 200 Kč a vrací se mu investice.
+Automatické testy nenahrazují vyzkoušení s majiteli domů. [Plán ověření](docs/pruzkum.md) rozlišuje vyplnění žádosti od případu, který se skutečně hodí k rekonstrukci.
 
-Při záporné hodnotě navíc nevzniká podíl na zisku, investice se ale nadále vypořádává a ztráta snižuje částku pro majitele. Pokud prodej nepokryje náklady, UI výslovně zobrazí schodek. Kalkulačka neuděluje zdánlivé schválení projektu. Nezahrnuje daně, hypotéku ani další individuální náklady.
+## Publikace a indexace
 
-## Publikace a otevřené body
+Stávající [GitHub Pages](https://majkpowa.github.io/rekoreality/) se publikuje z kořene větve `main`. Lokální změny se na veřejný web dostanou až po nahrání do této větve. Sedm stránek služby včetně úvodu a formuláře zachovává `noindex, follow`. [Sitemap](sitemap.xml) obsahuje zbývajících deset stránek. Na projektových GitHub Pages soubor `robots.txt` v podadresáři nenahrazuje pravidla v kořeni hostitele. Při změně domény upravte `BASE` ve zdrojích, odkaz v `robots.txt` a znovu sestavte web.
 
-Stávající hosting je GitHub Pages z větve `main`, kořen repozitáře. Push do `main` publikuje změny. Úpravy designu samy o sobě neznamenají souhlas s ostrým spuštěním služby.
-
-Sedm původních stránek služby včetně úvodu a poptávky má `noindex, follow`. Indexaci mají povolenou katalog, oba detaily, poradna a šest článků. Před ostrým příjmem žádostí zůstávají k dořešení:
-
-1. Právní posouzení zamýšleného modelu a zajištění odpovídajícího režimu provozu.
-2. Daňové a účetní nastavení včetně DPH a podílu na vytvořené hodnotě.
-3. Skutečný příjem žádostí a informace o zpracování osobních údajů.
-4. Identifikace provozovatele, kontakty, smluvní a reklamační podmínky.
-5. Podklady pro případové studie, pokud mají uvádět rozsah prací, náklady a skutečný výsledek prodeje.
-
-Web neslibuje garantovaný výnos, pevnou dobu prodeje ani rekonstrukci zdarma. Zástava a riziko nižšího výsledku jsou vysvětlené v obsahu.
-
-## Revize obsahu a ověření
-
-Texty vycházejí z pravidel [no-ai-slop](https://github.com/petergyang/no-ai-slop): konkrétní popis služby, zachování podstatných nákladů, omezení a pravidel. [output/design-review/REPORT.md](output/design-review/REPORT.md) a [output/seo-review/REPORT.md](output/seo-review/REPORT.md) dokumentují předchozí verzi ze září 2026; nejsou dokladem ověření nynějšího redesignu.
-
-## Designové reference
-
-Návrh spojuje známé uspořádání nabídek ze Sreality.cz s principy následujících oceněných webů. Ocenění patří referenčním webům a nedokládají nejvyšší konverzi ani výsledek uživatelského testování REKO Reality.
-
-- [Mhitar Investments](https://mhitar.com/) — [CSS Design Awards, Special Kudos, 7. 2. 2023; porota 7,44/10](https://www.cssdesignawards.com/sites/mhitar-investments-lda/42871/). Převzatý princip: nabídky mají jasný stav, typ a lokalitu; služba a projekty jsou samostatně dostupné v navigaci.
-- [Silver Pinewood Residences](https://silver-pinewood.com/) — [Awwwards Site of the Day, 9. 10. 2025; 7,25/10](https://www.awwwards.com/sites/silver-pinewood-residences). Převzatý princip: fotografie konkrétní nemovitosti vysvětlují interiér a zázemí, vedle obsahu je krátká cesta ke kontaktu.
-- [463 West 142](https://463w142.com/) — [CSS Design Awards, Special Kudos, 7. 2. 2024; porota 7,72/10](https://www.cssdesignawards.com/sites/luxury-real-estate/45073/). Převzatý princip: podrobná prezentace dokončené nemovitosti s rozměry a vybavením. Půdorysy této reference nejsou součástí nabídek REKO.
-
-Řazení ceny, dispozice a plochy přímo v kartách a jednotné pořadí parametrů navazují na [výzkum čitelnosti výpisů Baymard](https://baymard.com/research-articles/list-item-design-ecommerce). Jde o přenesení principů z e-commerce do realitního katalogu. Viditelná navigace a textové popisky odpovídají [heuristikám Nielsen Norman Group](https://www.nngroup.com/articles/ten-usability-heuristics/).
-
-## Poradna a SEO
-
-Zdrojový obsah je v `content/articles/*.json`, šablony v `scripts/build_articles.py` a styly v `assets/css/journal.css` se společnými úpravami v `estate.css`. Poradna se obnoví společným příkazem `python scripts/build_site.py --all`; samostatně ji lze vygenerovat příkazem `python scripts/build_articles.py`. Menu a patičku přebírá z `index.html`. Při podstatné aktualizaci článku přidejte `dateModified` ve formátu `YYYY-MM-DD`; `datePublished` zachovejte. Výchozí datum této série je 2026-09-28. Časy čtení se počítají z obsahu, nejde o slib přesné doby.
-
-Každý článek má vlastní titulek, popis, canonical URL, metadata sdílení, strukturovaná data BlogPosting a BreadcrumbList, obsah s kotvami, citované primární zdroje a související články. Přehled používá CollectionPage a ItemList. Články jsou čitelné i bez JavaScriptu. Modelové výpočty jsou označené, formulář zůstává výslovně ukázkový.
-
-[Sitemap](https://majkpowa.github.io/rekoreality/sitemap.xml) obsahuje deset indexovatelných stránek: katalog, dva detaily, poradnu a šest článků. Na projektovém GitHub Pages nemá `rekoreality/robots.txt` účinek jako soubor v kořeni hostitele; procházení nespoléhá na něj. Sitemap lze odeslat v ověřené službě Google Search Console, což tento repozitář automaticky neprovádí. Indexace ani pořadí ve vyhledávání nejsou zaručené. Při změně domény upravte `BASE` v obou generátorech, odkaz v `robots.txt` a canonical URL původních stránek služby.
-
-Aktuální říjnový redesign, doložené reference, rozsah kontrol a náhledy všech 17 stránek: [output/redesign-2026-10-06/REPORT.md](output/redesign-2026-10-06/REPORT.md).
+Starší zprávy a náhledy v `output/` zachycují předchozí verze. K tomuto návrhu patří složka [redesign-2026-12-17](output/redesign-2026-12-17/).

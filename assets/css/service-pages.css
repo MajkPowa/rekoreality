@@ -1,959 +1,398 @@
-/* Supporting service pages. Load after the shared theme and page-specific styles. */
+/* Interior pages share the site's type, actions, spacing and callout. */
 .service-page {
-  --service-muted: #f5f7f6;
-  --service-border: #dfe5e2;
+  --column-gap: clamp(36px, 6vw, 104px);
+  --step-gap: clamp(44px, 5vw, 84px);
 }
-.service-page :is(h1, h2, h3) {
-  font-family: var(--font-ui);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-.service-page h1 {
-  font-size: clamp(32px, 3.4vw, 46px);
-  line-height: 1.15;
-}
-.service-page h2 {
-  font-size: clamp(25px, 2.5vw, 33px);
-  line-height: 1.22;
-}
-.service-page h3 {
-  font-size: 19px;
-  line-height: 1.35;
-  letter-spacing: -0.018em;
-}
-.service-page :is(.ital, h1 em) {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-}
-.service-page p {
-  text-wrap: pretty;
-}
-.service-page .lead {
-  font-size: 17px;
-  line-height: 1.75;
-  margin-top: 22px;
-  max-width: 620px;
-}
-.service-page .eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  margin-bottom: 15px;
-}
-.service-page .btn {
-  border-radius: 10px;
-  gap: 14px;
-}
-.service-page .hero-actions {
-  gap: 12px 22px;
-  margin-top: 26px;
-}
-.service-page .text-link {
-  text-decoration-thickness: 1px;
-}
-.service-hero {
-  padding-block: 30px 54px;
-}
-.service-hero .breadcrumb {
-  margin-bottom: 36px;
-}
-.service-hero-grid {
+.service-split {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(36px, 5vw, 78px);
-  align-items: center;
-}
-.service-hero-grid > * {
-  min-width: 0;
-}
-.service-overview {
-  border: 1px solid var(--service-border);
-  border-radius: 14px;
-  padding: 29px;
-  background: #fff;
-}
-.service-overview h2 {
-  font-size: 21px;
-  margin-bottom: 24px;
-}
-.service-overview ol {
-  display: grid;
-  gap: 21px;
-}
-.service-overview li {
-  display: flex;
-  gap: 15px;
-  align-items: flex-start;
-}
-.service-overview li > span {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  background: #edf3f0;
-  color: var(--green);
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 750;
-}
-.service-overview b {
-  font-size: 15px;
-  font-weight: 700;
-}
-.service-overview li p {
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin-top: 4px;
-  line-height: 1.6;
-}
-.service-overview-note {
-  border-top: 1px solid var(--service-border);
-  margin-top: 23px;
-  padding-top: 17px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-}
-.service-section {
-  padding-block: 58px;
-}
-.service-section--muted {
-  background: var(--service-muted);
-  border-block: 1px solid #e9edeb;
-}
-.service-section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 25px 50px;
-  margin-bottom: 30px;
-}
-.service-section-heading > p {
-  max-width: 460px;
-  color: var(--ink-soft);
-  line-height: 1.75;
-  font-size: 15px;
-}
-.service-process {
-  display: grid;
-  gap: 22px;
-}
-.service-process-row {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 25px;
-  padding: 32px;
-  border: 1px solid var(--service-border);
-  border-radius: 14px;
-  background: #fff;
-  scroll-margin-top: 110px;
-}
-.service-step-number {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 10px;
-  background: #edf3f0;
-  font-family: var(--font-ui);
-  color: var(--green);
-  font-size: 15px;
-  font-weight: 750;
-  letter-spacing: 0;
-}
-.service-process-row .eyebrow {
-  margin-bottom: 8px;
-}
-.service-process-row h2 {
-  font-size: 25px;
-}
-.service-process-row > div > p {
-  margin-top: 17px;
-  max-width: 860px;
-  color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.8;
-}
-.service-responsibilities {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 35px;
-  margin: 23px 0 18px;
-  padding-top: 22px;
-  border-top: 1px solid var(--service-border);
-}
-.service-responsibilities dt {
-  font-weight: 700;
-  font-size: 14px;
-}
-.service-responsibilities dd {
-  margin: 7px 0 0;
-  color: var(--ink-soft);
-  line-height: 1.75;
-  font-size: 14px;
-}
-.service-process .faq-item {
-  border-bottom: 0;
-  border-top: 1px solid var(--service-border);
-}
-.service-process .faq-item summary {
-  padding-block: 16px;
-  font-size: 14px;
-}
-.service-process .faq-answer {
-  padding-bottom: 0;
-  font-size: 14px;
-}
-.service-notice {
-  margin-top: 24px;
-  padding: 19px 22px;
-  border-radius: 10px;
-  background: var(--service-muted);
-  font-size: 14px;
-  color: var(--ink-soft);
-  line-height: 1.8;
-}
-.service-notice strong {
-  color: var(--ink);
-}
-.service-four-grid,
-.service-three-grid,
-.service-two-grid {
-  display: grid;
-  gap: 20px;
-}
-.service-four-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.service-three-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.service-two-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.service-info-card {
-  border: 1px solid var(--service-border);
-  border-radius: 12px;
-  padding: 25px;
-  background: #fff;
-  min-width: 0;
-}
-.service-info-card p {
-  margin-top: 12px;
-  font-size: 15px;
-  color: var(--ink-soft);
-  line-height: 1.8;
-}
-.service-info-card .text-link {
-  margin-top: 12px;
-}
-.service-next {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px 50px;
-  border: 1px solid var(--service-border);
-  border-radius: 14px;
-  background: #f1f6f3;
-  padding: 35px;
-  margin-block: 38px 68px;
+  gap: var(--column-gap);
 }
-.service-next h2 {
-  font-size: 29px;
+.service-intro {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 24px;
+  padding-block: var(--step-gap);
 }
-.service-next p {
-  margin-top: 12px;
-  color: var(--ink-soft);
-  font-size: 15px;
-  max-width: 680px;
-  line-height: 1.75;
+.service-hero > div, .service-heading, .service-handoff, .situation-panel, .service-explain h3 {
+  text-align: center;
 }
-.service-next > .btn {
-  flex-shrink: 0;
+.service-hero p, .service-intro p, .service-heading p {text-wrap: balance; margin-inline: auto}
+.service-intro p:not(.service-hint) {max-width: 74ch}
+.service-hero {padding-block: clamp(32px, 4vw, 64px) var(--section)}
+.service-hero h1, .service-intro h1 {margin-top: 20px}
+.service-hero p, .service-intro p:not(.service-hint) {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--muted);
 }
-.service-crosslink {
+.service-hero p {margin-top: 24px; max-width: 48ch}
+.service-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 30px;
+  gap: 12px 24px;
   margin-top: 28px;
-  border-bottom: 1px solid var(--service-border);
 }
-.service-crosslink strong {
-  font-size: 15px;
-  font-weight: 700;
-}
-.service-crosslink p {
-  margin-top: 6px;
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-.service-crosslink .text-link {
-  flex-shrink: 0;
-}
-.service-project-photo {
-  border: 1px solid var(--service-border);
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-}
-.service-project-photo > a {
-  display: block;
-}
-.service-project-photo img {
+.service-actions .down svg {rotate: 90deg}
+.service-photo {
   width: 100%;
   height: auto;
+  border-radius: var(--radius);
+  object-fit: cover;
+  background: var(--tint);
 }
-.service-project-photo figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 18px 20px;
-}
-.service-project-photo figcaption span {
+.service-project {
   display: block;
-  color: var(--ink-soft);
-  font-size: 12px;
+  text-decoration: none;
+  border-radius: var(--radius);
 }
-.service-project-photo figcaption strong {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-  margin-top: 4px;
-}
-.service-project-photo figcaption a {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.service-project-photo figcaption a span {
-  font-size: 16px;
-  color: inherit;
-}
-.service-quiet {
-  font-size: 13px;
-  color: var(--ink-soft);
-  line-height: 1.75;
-  margin-top: 20px;
-}
-.service-situation {
-  border: 1px solid var(--service-border);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #fff;
-}
-.service-situation .situation-tabs {
-  padding: 17px 24px;
-  border-bottom: 1px solid var(--service-border);
-  margin: 0;
-  gap: 10px;
-  background: var(--service-muted);
-}
-.service-situation .situation-tab {
-  border-radius: 8px;
-  font-size: 14px;
-  min-height: 44px;
-  padding: 10px 17px;
-  font-weight: 650;
-}
-.service-situation .situation-panel {
-  padding: 30px;
-  border: 0;
+.service-project span {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  min-height: 195px;
-}
-.service-situation .situation-panel h3 {
-  font-size: 23px;
-}
-.service-situation .situation-panel p {
-  max-width: 720px;
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 14px;
-  color: var(--ink-soft);
-}
-.service-situation .situation-panel .text-link {
-  max-width: 210px;
-  flex-shrink: 0;
-  margin-top: 1px;
-  line-height: 1.7;
-}
-.service-security {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 28px 54px;
-  padding: 32px;
-  border: 1px solid var(--service-border);
-  border-radius: 14px;
-  background: #fff;
-}
-.service-security > div > p {
-  font-size: 15px;
-  color: var(--ink-soft);
-  line-height: 1.8;
-  margin-top: 17px;
-}
-.service-security aside {
-  background: var(--service-muted);
-  border-radius: 10px;
-  padding: 26px;
-}
-.service-security aside .text-link {
-  margin-top: 12px;
-}
-.service-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 17px 0 0;
-  display: grid;
-  gap: 12px;
-}
-.service-checklist li {
-  position: relative;
-  padding-left: 19px;
-  color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.7;
-}
-.service-checklist li::before {
-  content: "";
-  position: absolute;
-  top: 0.7em;
-  left: 1px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #789487;
-}
-.service-security-note {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--service-border);
-  font-size: 13px;
-  color: var(--ink-soft);
-  line-height: 1.8;
-}
-.service-security-note strong {
-  color: var(--ink);
-}
-.service-fit {
-  padding-top: 6px;
-}
-.service-roles .service-info-card {
-  padding: 30px;
-}
-.service-terms {
-  margin-top: 28px;
-  gap: 35px;
-}
-.service-terms h3 {
-  font-size: 17px;
-}
-.service-terms p {
-  color: var(--ink-soft);
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.8;
-}
-.service-handoff .service-step-number {
-  margin-bottom: 20px;
-}
-.service-handoff small {
-  display: block;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-  border-top: 1px solid var(--service-border);
-  padding-top: 16px;
-  margin-top: 19px;
-}
-/* Existing interactive tools retain their tested DOM and behavior. */
-.service-calculator .calculator-hero {
-  padding-block: 42px 30px;
-}
-.service-calculator .calculator-hero__grid {
-  gap: 45px;
-  align-items: start;
-  grid-template-columns: 1.4fr 1fr;
-}
-.service-calculator .calculator-hero h1 {
-  font-size: 40px;
-  line-height: 1.2;
-}
-.service-calculator .calculator-hero .lead {
-  font-size: 16px;
-}
-.service-calculator .calculator-intro {
-  border: 1px solid var(--service-border);
-  border-radius: 12px;
-  padding: 23px;
-  max-width: none;
-  background: #fff;
-}
-.service-calculator .calculator-intro__label {
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-.service-calculator .calculator-ratio {
-  gap: 22px;
-  margin-block: 14px;
-}
-.service-calculator .calculator-ratio > span {
-  font-family: var(--font-ui);
-  font-size: 32px;
-  font-weight: 750;
-}
-.service-calculator .calculator-ratio > .calculator-ratio__divider {
-  font-size: 32px;
-  margin-top: 0;
-  font-weight: 400;
-}
-.service-calculator .calculator-ratio small {
-  font-size: 12px;
-  font-weight: 500;
-}
-.service-calculator .calculator-intro .text-link {
-  min-height: 30px;
-  margin-top: 8px;
-}
-.service-calculator .calculator-section {
-  padding-top: 13px;
-}
-.service-calculator .calc-inputs,
-.service-calculator .money-card {
-  border: 1px solid var(--service-border);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: none;
-}
-.service-calculator .calculator-shortcut {
-  margin-bottom: 25px;
-  padding-bottom: 21px;
-}
-.service-faq .page-hero {
-  padding-block: 30px 34px;
-}
-.service-faq .page-hero h1 {
-  font-size: 42px;
-}
-.service-faq .page-hero .breadcrumb {
-  margin-bottom: 32px;
-}
-.service-faq .faq-directory {
-  padding-block: 27px 35px;
-}
-.service-faq .faq-sidebar nav {
-  border: 1px solid var(--service-border);
-  border-radius: 12px;
-  overflow: hidden;
-  padding-inline: 17px;
-  background: #fff;
-}
-.service-faq .faq-sidebar nav a:last-child {
-  border-bottom: 0;
-}
-.service-faq .sidebar-contact {
-  border: 1px solid var(--service-border);
-  background: var(--service-muted);
-  border-radius: 12px;
-}
-.service-faq .faq-group {
-  padding: 27px;
-  border: 1px solid var(--service-border);
-  border-radius: 12px;
-  background: #fff;
-  margin-bottom: 23px;
-}
-.service-faq .faq-group h2 {
-  font-size: 23px;
-}
-.service-faq .faq-group .faq-item:last-child {
-  border-bottom: 0;
-}
-.service-faq .faq-item summary {
-  font-size: 15px;
-}
-.service-faq .faq-answer {
-  font-size: 15px;
-}
-.service-faq .service-crosslink {
-  margin-bottom: 36px;
-}
-.service-faq .closing {
-  border-radius: 14px;
-  padding: 32px;
-}
-.service-faq .closing h2 {
-  font-size: 30px;
-}
-.service-faq .closing p {
-  font-size: 15px;
-}
-.service-request.request-page {
-  background: #f7f9f8;
-  padding-block: 34px 65px;
-}
-.service-request .request-layout {
-  gap: 30px 65px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 550px);
-}
-.service-request .request-intro h1 {
-  font-size: 42px;
-  letter-spacing: -0.04em;
-  line-height: 1.2;
-}
-.service-request .request-intro .lead {
-  font-size: 16px;
-  line-height: 1.75;
-}
-.service-request .request-back {
-  margin-bottom: 24px;
-}
-.service-request .request-card {
-  border-radius: 14px;
-  box-shadow: none;
-  padding: 30px;
-  border-color: var(--service-border);
-}
-.service-request .request-card-heading h2 {
-  font-size: 25px;
-}
-.service-request .request-buyer-link {
-  font-size: 13px;
-  line-height: 1.8;
-  padding-top: 17px;
-  margin-top: 20px;
-  border-top: 1px solid var(--service-border);
-  color: var(--ink-soft);
-  max-width: 420px;
-}
-.service-request .request-buyer-link a {
-  display: inline-flex;
   align-items: center;
   gap: 8px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  color: var(--green);
+  padding-top: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.service-project:hover span {text-decoration: underline}
+.service-heading h2 {margin-top: 16px}
+.service-heading p, .service-explain p, .situation-panel p {margin-top: 16px; color: var(--muted)}
+.service-heading strong, .service-explain strong {color: var(--ink)}
+.service-heading > a, .service-explain > a {margin-top: 14px}
+.service-band, .service-block {padding-block: var(--section)}
+.service-band {background: var(--tint)}
+.service-block + .owner-callout {margin-top: 0}
+.service-band .service-split, #krok-za-krokem.service-block {align-items: start}
+.service-aside {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.service-aside p {color: var(--muted)}
+.service-hint {font-size: .925rem; line-height: 1.5; color: var(--muted)}
+.service-list > div {
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: minmax(102px, 23%) 1fr;
+  gap: 4px 16px;
+  border-top: 1px solid var(--line);
+}
+.service-list {font-size: 1rem; line-height: 1.45}
+.service-list.spacious {border-bottom: 1px solid var(--line)}
+.service-list.spacious > div {
+  grid-template-columns: minmax(124px, 27%) 1fr;
+  padding-block: 22px;
+  gap: 4px 24px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.service-list dt {font-weight: 650; color: var(--ink); text-wrap: balance}
+.service-list dd {color: var(--muted)}
+.service-list a, .project-step a {color: var(--ink)}
+.service-list a.text-link {margin-top: 6px}
+.service-page p a:hover, .service-list dd a:hover {text-decoration-thickness: 2px}
+
+/* The process follows one continuous numbered timeline on desktop. */
+.project-steps {
+  border-top: 1px solid var(--line);
+  padding-block: var(--step-gap) var(--section);
+}
+.project-step {position: relative}
+.project-step + .project-step {margin-top: var(--step-gap)}
+.project-step h2 {font-size: clamp(2rem, 3.2vw, 3rem); margin-block: 18px; text-align: center}
+.project-step .service-photo {aspect-ratio: 4 / 3}
+.project-step > div > p {color: var(--muted); margin-bottom: 24px; text-align: center; text-wrap: balance}
+.project-step .text-link {display: flex; width: fit-content; margin: 14px auto 0}
+.service-kicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 700;
+  font-size: .775rem;
+}
+.service-kicker span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--sun);
+  border-radius: 50%;
+  font-size: 1rem;
+  letter-spacing: -.025em;
   font-weight: 650;
-  min-height: 32px;
 }
-.service-request .request-meta {
-  font-size: 12px;
-  margin-top: 17px;
+@media (min-width: 961px) {
+  .project-step {align-items: start}
+  .project-step > div {position: relative; padding-left: 52px; align-self: stretch}
+  .project-step > div::before {
+    content: "";
+    position: absolute;
+    top: 52px;
+    bottom: calc(8px - var(--step-gap));
+    left: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .project-step:last-child > div::before {bottom: 0}
+  .project-step .service-kicker {min-height: 44px}
+  .project-step .service-kicker span {position: absolute; left: -22px}
+  .project-step .service-photo {position: sticky; top: calc(var(--nav-h) + 32px)}
 }
-.service-request .request-next {
-  padding-top: 24px;
+
+/* The owner's situation and the working agreement. */
+.situation-tabs {margin-top: 32px}
+.situation-tab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  text-align: left;
+  letter-spacing: -.025em;
 }
-.service-request .request-next h2 {
-  font-size: 21px;
+.situation-tab:last-child {border-bottom: 1px solid var(--line)}
+.situation-tab[aria-selected="true"] {color: var(--ink); font-weight: 650}
+.situation-tab svg {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  padding: 9px;
+  transition: background .2s;
 }
-.service-request .request-next h3 {
-  font-size: 14px;
+.situation-tab:hover svg {background: var(--paper)}
+.situation-tab[aria-selected="true"] svg {background: var(--sun)}
+.situation-panel {padding: clamp(26px, 3.25vw, 52px); border-radius: var(--radius); background: var(--white)}
+.situation-panel + .situation-panel:not([role]) {margin-top: 24px}
+.situation-panel .text-link {margin-top: 10px}
+.situation-panel .btn {display: flex; width: fit-content; margin: 20px auto 0}
+.service-checks {list-style: none; padding: 0; margin-top: 22px}
+.service-checks li {
+  position: relative;
+  padding: 14px 0 14px 32px;
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 1050px) {
-  .service-hero-grid {
-    gap: 32px;
-  }
-  .service-four-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .service-section-heading {
-    align-items: flex-start;
-  }
-  .service-section-heading > p {
-    max-width: 40%;
-  }
-  .service-security {
-    gap: 25px;
-  }
-  .service-situation .situation-panel {
-    display: block;
-  }
-  .service-situation .situation-panel .text-link {
-    max-width: none;
-    margin-top: 15px;
-  }
-  .service-next {
-    padding: 28px;
-  }
-  .service-next h2 {
-    font-size: 26px;
-  }
-  .service-request .request-layout {
-    gap: 30px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
-  }
-  .service-request .request-intro h1 {
-    font-size: 36px;
-  }
-  .service-request .request-card {
-    padding: 25px;
-  }
+.service-checks li:last-child {border-bottom: 1px solid var(--line)}
+.service-checks li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  width: 8px;
+  height: 14px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
-@media (max-width: 800px) {
-  .service-hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-  .service-hero-grid--photo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .service-hero-grid--photo .service-project-photo {
-    max-width: 610px;
-  }
-  .service-overview {
-    max-width: 610px;
-  }
-  .service-three-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .service-three-grid .service-info-card {
-    padding: 24px;
-  }
-  .service-section-heading {
-    display: block;
-  }
-  .service-section-heading > p {
-    max-width: 600px;
-    margin-top: 16px;
-  }
-  .service-security {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .service-security aside {
-    padding: 23px;
-  }
-  .service-next {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .service-crosslink {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .service-calculator .calculator-hero__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
-  }
-  .service-calculator .calculator-intro {
-    max-width: none;
-  }
+.service-explain p {font-size: 1rem}
+.service-explain .text-link {display: flex; width: fit-content; margin-inline: auto}
+.service-handoff {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 68px);
+  margin-top: 48px;
+  padding: 0;
+}
+.service-handoff h3 {margin-block: 20px 12px}
+.service-handoff p {color: var(--muted)}
+.service-handoff li {border-top: 1px solid var(--line); padding-top: 24px}
+
+/* Answers remain accessible with JavaScript off. */
+.service-question {border-top: 1px solid var(--line)}
+.service-question:last-of-type {border-bottom: 1px solid var(--line)}
+.service-question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  gap: 20px;
+  padding-block: 22px;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  letter-spacing: -.035em;
+  line-height: 1.3;
+  font-weight: 550;
+}
+.service-question summary::-webkit-details-marker {display: none}
+.service-question summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--tint);
+  border-radius: 50%;
+  color: var(--ink);
+  font: 400 24px/1 var(--sans);
+  transition: background .2s;
+}
+.service-question[open] summary::after {content: "−"; background: var(--sun)}
+.service-question summary:hover::after {background: var(--sun-hover)}
+.service-question > div {max-width: 66ch; color: var(--muted); padding-bottom: 24px}
+.service-question p + p {margin-top: 12px}
+.service-question .text-link {margin-top: 8px; color: var(--ink)}
+.project-step summary {font-size: 1.035rem; font-weight: 650; letter-spacing: -.015em; padding-block: 14px}
+.project-step summary::after {width: 32px; height: 32px; font-size: 21px}
+.project-step .service-question > div {font-size: 1rem}
+.faq-search {width: min(100%, 620px); min-width: 0}
+.faq-search label {font-size: .975rem; font-weight: 600}
+.faq-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid #8a928f;
+  border-radius: 14px;
+  padding: 0 10px 0 18px;
+  margin-block: 10px 8px;
+}
+.faq-field:focus-within {border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink)}
+.faq-field input {
+  background: none;
+  border: none;
+  padding: 0;
+  height: 58px;
+  min-width: 0;
+  flex: 1;
+  outline: 0;
+  appearance: none;
+}
+.faq-field input::placeholder {color: var(--muted)}
+.faq-field input::-webkit-search-cancel-button {appearance: none}
+.faq-field button {display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%}
+.faq-field button:hover {background: var(--tint)}
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2.4fr);
+  align-items: start;
+  gap: var(--column-gap);
+  border-block: 1px solid var(--line);
+  padding-block: var(--step-gap);
+}
+.faq-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+  max-width: 320px;
+}
+.faq-sidebar nav {display: grid; gap: 4px}
+.faq-sidebar a:not(.btn) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 550;
+  text-decoration: none;
+  letter-spacing: -.03em;
+}
+.faq-sidebar a:not(.btn) span {
+  color: var(--muted);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  font-size: .9rem;
+}
+.faq-sidebar a[aria-current], .faq-sidebar a:not(.btn):hover {background: var(--tint)}
+.faq-sidebar a[aria-current] {font-weight: 650}
+.faq-sidebar .btn {margin-top: 24px}
+.faq-group h2, #search-empty h2 {font-size: clamp(1.75rem, 2.6vw, 2.5rem); margin-bottom: 24px; text-align: center}
+.faq-group + .faq-group {margin-top: 60px}
+#faq-results .service-hint {margin: 28px auto 0; max-width: 70ch; text-align: center}
+#search-empty, #search-status {text-align: center}
+#search-status:not(:empty) {margin-bottom: 20px; font-weight: 600}
+#search-empty p {margin-bottom: 24px}
+#faq-results:has(#search-status:not(:empty)) .faq-group {margin-top: 32px}
+
+@media (max-width: 1080px) {
+  .service-list > div, .service-list.spacious > div {grid-template-columns: 1fr}
+  .service-list.spacious > div {padding-block: 16px}
+}
+@media (max-width: 960px) {
+  .service-page {--column-gap: 32px}
+  .service-hero .service-photo, .project-step .service-photo {aspect-ratio: 1 / 1.1}
+  .service-hero, .project-step {align-items: start}
+  .service-hero p {margin-top: 16px}
+  .service-actions {gap: 8px 18px}
+  .service-actions .btn {padding-inline: 18px}
+  .service-handoff {grid-template-columns: 1fr; gap: 28px}
+  .service-handoff h3 {margin-block: 12px}
+  .service-handoff p {max-width: 56ch; margin-inline: auto}
+  .faq-layout {grid-template-columns: 230px minmax(0, 1fr)}
 }
 @media (max-width: 760px) {
-  .service-request .request-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
+  .service-split {grid-template-columns: 1fr}
+  .service-intro {padding-block: 40px; gap: 22px}
+  .service-hero {padding-block: 36px 48px}
+  .service-hero h1, .service-intro h1 {margin-top: 14px}
+  .service-actions {margin-top: 20px}
+  .service-hero .service-photo, .project-step .service-photo {aspect-ratio: 3 / 2}
+  .service-block, .service-band {padding-block: 48px}
+  .service-page .owner-callout {margin-block: 48px}
+  .service-block + .owner-callout {margin-top: 0}
+  .service-aside {padding-block: 22px; gap: 4px}
+  .project-step {gap: 24px}
+  .project-steps {padding-top: 0; border-top: none}
+  .project-step h2 {margin-block: 14px}
+  .project-step > div > p {margin-bottom: 16px}
+  .service-kicker span {width: 36px; height: 36px; font-size: .9rem}
+  .service-list, .service-list.spacious > div {font-size: 1rem}
+  .service-list > div {padding-block: 12px}
+  .situation-tabs {margin-top: 22px}
+  .situation-tab {padding-block: 10px}
+  .situation-panel {padding: 24px}
+  .situation-panel .btn {padding-inline: 18px}
+  .situation-tab svg {rotate: 90deg}
+  .service-handoff {margin-top: 28px}
+  .faq-field {gap: 8px; padding-left: 12px}
+  .faq-field input {font-size: 1rem; height: 54px}
+  .faq-layout {grid-template-columns: 1fr; padding-block: 0 28px; border-top: none}
+  .faq-sidebar {position: static; max-width: none}
+  .faq-sidebar nav {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px}
+  .faq-sidebar a:not(.btn) {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: .95rem;
+    line-height: 1.25;
+    padding: 12px;
   }
-  .service-request .request-intro h1 {
-    font-size: 34px;
-  }
-  .service-request .request-intro .lead {
-    font-size: 16px;
-  }
-  .service-request .request-buyer-link {
-    max-width: none;
-    margin-top: 16px;
-    padding-top: 12px;
-  }
-  .service-faq .faq-group {
-    padding: 21px;
-  }
+  .faq-sidebar .btn {display: none}
+  .faq-group + .faq-group {margin-top: 42px}
+  .faq-group h2 {margin-bottom: 16px}
+  .service-question summary {gap: 12px; padding-block: 16px}
+  .service-question > div {font-size: 1rem}
 }
-@media (max-width: 600px) {
-  .service-page h1,
-  .service-faq .page-hero h1,
-  .service-calculator .calculator-hero h1 {
-    font-size: 33px;
-    line-height: 1.2;
-  }
-  .service-page h2 {
-    font-size: 26px;
-  }
-  .service-hero {
-    padding-block: 23px 34px;
-  }
-  .service-hero .breadcrumb {
-    margin-bottom: 28px;
-  }
-  .service-page .lead {
-    font-size: 16px;
-    margin-top: 17px;
-  }
-  .service-page .hero-actions {
-    gap: 9px;
-  }
-  .service-page .hero-actions .btn {
-    width: 100%;
-  }
-  .service-page .hero-actions .text-link {
-    justify-content: center;
-    width: 100%;
-  }
-  .service-overview {
-    padding: 23px;
-  }
-  .service-overview h2 {
-    font-size: 20px;
-  }
-  .service-section {
-    padding-block: 36px;
-  }
-  .service-section-heading {
-    margin-bottom: 24px;
-  }
-  .service-four-grid,
-  .service-two-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-  }
-  .service-info-card {
-    padding: 23px;
-  }
-  .service-process-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 19px;
-    padding: 23px;
-  }
-  .service-process-row h2 {
-    font-size: 23px;
-  }
-  .service-responsibilities {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .service-process-row .faq-item summary {
-    padding-right: 30px;
-  }
-  .service-notice {
-    padding: 18px;
-  }
-  .service-situation .situation-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 16px;
-  }
-  .service-situation .situation-tab {
-    font-size: 12px;
-    padding: 9px 12px;
-    flex: 1 1 auto;
-  }
-  .service-situation .situation-panel {
-    padding: 23px;
-    min-height: 0;
-  }
-  .service-situation .situation-panel h3 {
-    font-size: 21px;
-  }
-  .service-security {
-    padding: 23px;
-  }
-  .service-security aside {
-    padding: 20px;
-  }
-  .service-fit {
-    padding-top: 0;
-  }
-  .service-project-photo figcaption {
-    padding: 15px;
-    gap: 9px;
-  }
-  .service-project-photo figcaption strong {
-    font-size: 14px;
-  }
-  .service-project-photo figcaption a {
-    font-size: 12px;
-    gap: 5px;
-  }
-  .service-roles .service-info-card {
-    padding: 23px;
-  }
-  .service-terms {
-    gap: 24px;
-  }
-  .service-next {
-    padding: 24px;
-    margin-block: 28px 44px;
-  }
-  .service-next h2 {
-    font-size: 25px;
-  }
-  .service-next .btn {
-    width: 100%;
-  }
-  .service-calculator .calculator-hero {
-    padding-block: 28px 21px;
-  }
-  .service-calculator .calculator-intro {
-    padding: 21px;
-  }
-  .service-calculator .calculator-section {
-    padding-top: 9px;
-  }
-  .service-faq .page-hero {
-    padding-block: 24px 25px;
-  }
-  .service-faq .faq-group h2 {
-    font-size: 20px;
-  }
-  .service-faq .faq-group {
-    padding: 20px;
-  }
-  .service-faq .faq-directory {
-    padding-block: 15px 20px;
-  }
-  .service-faq .closing {
-    padding: 25px;
-  }
-  .service-faq .closing h2 {
-    font-size: 25px;
-  }
-  .service-request.request-page {
-    padding-block: 28px 48px;
-  }
-  .service-request .request-card {
-    padding: 23px;
-  }
-  .service-request .request-card-heading h2 {
-    font-size: 23px;
-  }
-  .service-request .request-next h2 {
-    font-size: 21px;
-  }
+@media (max-width: 480px) {
+  .faq-sidebar a:not(.btn) span {display: none}
+  .service-actions {gap: 6px 16px}
+  .service-actions a {font-size: .95rem}
+  .service-actions .down {gap: 6px}
 }
-@media (max-width: 360px) {
-  .service-page h1,
-  .service-request .request-intro h1,
-  .service-faq .page-hero h1,
-  .service-calculator .calculator-hero h1 {
-    font-size: 30px;
-  }
-  .service-request .request-card {
-    padding-inline: 18px;
-  }
-  .service-project-photo figcaption {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .service-situation .situation-tab {
-    flex-basis: 100%;
-  }
+@media (max-width: 390px) {
+  .situation-panel {padding-inline: 18px}
+  .situation-panel .btn {font-size: .925rem; padding-inline: 14px}
+  .service-actions {flex-direction: column}
+}
+@media (max-height: 500px) {
+  .faq-sidebar, .project-step .service-photo {position: static}
+}
+@media (forced-colors: active) {
+  .situation-tab[aria-selected="true"], .faq-sidebar a[aria-current] {outline: 1px solid currentColor}
 }

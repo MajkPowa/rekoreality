@@ -3,7 +3,7 @@ import re
 from layout import ROOT, chrome, head
 
 PAGES = {
-    'poptavka': ('Nezávazné posouzení domu před prodejem', 'Chcete před prodejem opravit dům? Vyplňte obec, jméno a telefonní číslo. Zavoláme vám a probereme stav domu i plánovaný termín prodeje.'),
+    'poptavka': ('Nezávazné posouzení domu před prodejem', 'Seznamte se s postupem plánovaného posouzení domu před prodejem. Příjem poptávek je dočasně pozastaven.'),
     'kalkulacka': ('Kalkulačka rekonstrukce před prodejem', 'Kolik vám zůstane po prodeji domu? Modelově porovnejte různé prodejní ceny, náklady a podíl na zhodnocení.'),
     'jak-to-funguje': ('Jak probíhá rekonstrukce před prodejem', 'Kdo zaplatí práce, jak se schvaluje rozpočet, k čemu slouží zástava a co se odečítá z prodejní ceny domu.'),
     'pro-majitele': ('Prodej staršího domu pro majitele', 'Zvažujete opravy staršího nebo zděděného domu? Zjistěte, kdy se vyplatí počkat na rekonstrukci a jak probíhá posouzení.'),

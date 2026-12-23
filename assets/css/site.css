@@ -34,6 +34,8 @@ button,summary {cursor:pointer}
 button {border:none;background:none;padding:0}
 button:disabled {cursor:default}
 [hidden] {display:none!important}
+.public-intake-banner {background:var(--tint);border-bottom:1px solid var(--line);font-size:.92rem;padding:10px 0;text-align:center;line-height:1.5}
+.public-intake-banner strong {font-weight:700}
 :focus-visible {outline:3px solid #1972b7;outline-offset:4px}
 ::selection {background:var(--sun);color:var(--ink)}
 .shell {width:min(calc(100% - var(--gutter)*2),1344px);margin-inline:auto}

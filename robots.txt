@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://majkpowa.github.io/rekoreality/sitemap.xml
+Sitemap: https://rekorealitka.cz/sitemap.xml

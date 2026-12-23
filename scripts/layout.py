@@ -4,8 +4,8 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://majkpowa.github.io/rekoreality/'
-VERSION = '20261217-2'
+BASE = 'https://rekorealitka.cz/'
+VERSION = '20261223-1'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 EXTERNAL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 MARK = '''<svg viewBox="0 0 46 41" fill="currentColor" aria-hidden="true">
@@ -45,7 +45,8 @@ def chrome(active='', prefix=''):
 <nav class="mobile-menu" id="navsheet" aria-label="Mobilní navigace" hidden>
 {link('index.html','Úvod')}{nav}{more}
 <a class="btn" href="{prefix}{request}">Přejít k formuláři {ARROW}</a></nav>
-</header>'''
+</header>
+<div id="public-intake-banner" class="public-intake-banner"><p class="shell"><strong>Připravujeme spuštění služby.</strong> Tento web je informační, příjem poptávek je dočasně pozastaven. Modelové výpočty nejsou závaznou nabídkou financování ani příslibem prodeje či zisku.</p></div>'''
     footer = f'''<footer class="site-footer"><div class="shell"><div class="footer-grid">
 <div class="footer-brand">{brand(prefix)}
 <p>Zajistíme a zaplatíme opravy před prodejem. Náklady a podíl na zhodnocení vyrovnáme po prodeji.</p></div>

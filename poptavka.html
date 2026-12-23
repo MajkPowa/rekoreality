@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nezávazné posouzení domu před prodejem | REKO Reality</title>
-<meta name="description" content="Chcete před prodejem opravit dům? Vyplňte obec, jméno a telefonní číslo. Zavoláme vám a probereme stav domu i plánovaný termín prodeje.">
+<meta name="description" content="Seznamte se s postupem plánovaného posouzení domu před prodejem. Příjem poptávek je dočasně pozastaven.">
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://majkpowa.github.io/rekoreality/poptavka.html">
+<link rel="canonical" href="https://rekorealitka.cz/poptavka.html">
 <meta name="theme-color" content="#faf9f5">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="REKO Reality">
-<meta property="og:title" content="Nezávazné posouzení domu před prodejem"><meta property="og:description" content="Chcete před prodejem opravit dům? Vyplňte obec, jméno a telefonní číslo. Zavoláme vám a probereme stav domu i plánovaný termín prodeje.">
-<meta property="og:url" content="https://majkpowa.github.io/rekoreality/poptavka.html"><meta property="og:image" content="https://majkpowa.github.io/rekoreality/assets/media/dum-po.webp">
+<meta property="og:title" content="Nezávazné posouzení domu před prodejem"><meta property="og:description" content="Seznamte se s postupem plánovaného posouzení domu před prodejem. Příjem poptávek je dočasně pozastaven.">
+<meta property="og:url" content="https://rekorealitka.cz/poptavka.html"><meta property="og:image" content="https://rekorealitka.cz/assets/media/dum-po.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/site.css?v=20261217-2">
-<link rel="stylesheet" href="assets/css/request.css?v=20261217-2">
-<script src="assets/js/main.js?v=20261217-2" defer></script>
-<script src="assets/js/request.js?v=20261217-2" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261223-1">
+<link rel="stylesheet" href="assets/css/request.css?v=20261223-1">
+<script src="assets/js/main.js?v=20261223-1" defer></script>
+<script src="assets/js/request.js?v=20261223-1" defer></script>
 
 </head>
 <body>
@@ -35,16 +35,23 @@
 <a href="index.html">Úvod</a><a href="jak-to-funguje.html">Jak to funguje</a><a href="nemovitosti.html">Realizace</a><a href="kalkulacka.html">Kalkulačka</a><a href="poradna/index.html">Poradna</a><a href="faq.html">Časté dotazy</a><a href="pro-majitele.html">Pro majitele</a><a href="pro-maklere.html">Pro makléře</a>
 <a class="btn" href="poptavka.html">Přejít k formuláři <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 </header>
+<div id="public-intake-banner" class="public-intake-banner"><p class="shell"><strong>Připravujeme spuštění služby.</strong> Tento web je informační, příjem poptávek je dočasně pozastaven. Modelové výpočty nejsou závaznou nabídkou financování ani příslibem prodeje či zisku.</p></div>
 <main id="main-content" class="request-page">
   <div class="shell request-layout">
     <div class="request-intro">
       <p class="eyebrow">Nezávazná poptávka</p>
       <h1>Posouzení vašeho domu</h1>
-      <p>Stačí obec, jméno a telefon. Zavoláme vám a probereme, které opravy by se před prodejem vašeho domu mohly vyplatit.</p>
+      <p id="public-intake-intro">Zjistěte, jak může plánované posouzení domu probíhat. Příjem poptávek zatím není otevřen.</p><p id="preview-intake-intro" hidden>Stačí obec, jméno a telefon. Zavoláme vám a probereme, které opravy by se před prodejem vašeho domu mohly vyplatit.</p>
     </div>
 
     <section class="request-panel" aria-label="Žádost o posouzení domu">
-      <noscript><p>Pro odeslání poptávky prosím zapněte v prohlížeči JavaScript.</p></noscript>
+      <div id="public-intake-notice" role="status">
+        <h2>Příjem poptávek je dočasně pozastaven</h2>
+        <p>Než formulář zpřístupníme, doplníme ověřené údaje o provozovateli a podmínkách zpracování osobních údajů. Na této stránce proto zatím nevyžadujeme ani nepřijímáme osobní údaje.</p>
+        <p><a class="btn dark" href="kalkulacka.html">Vyzkoušet modelovou kalkulačku</a></p>
+        <p><a href="jak-to-funguje.html">Přečíst si, jak má služba fungovat</a></p>
+      </div>
+      <template id="preview-request-template">
       <form id="request-form" method="post" action="https://rekoreality-api.largoverse-private.workers.dev/api/poptavky" novalidate aria-describedby="request-note-top">
         <ol class="request-progress" aria-label="Postup žádosti">
           <li aria-current="step">1. Váš dům</li>
@@ -133,6 +140,7 @@
         <p id="request-advice"></p>
         <a class="btn dark" href="index.html">Zpět na úvod</a>
       </section>
+      </template>
     </section>
 
     <div class="request-photo">
@@ -142,7 +150,7 @@
   </div>
 
   <section class="shell request-process" aria-labelledby="request-process-title">
-    <h2 id="request-process-title">Co se stane po odeslání?</h2>
+    <h2 id="request-process-title">Jak má posouzení probíhat po spuštění služby?</h2>
     <ol>
       <li><h3>Zavoláme vám</h3><p>Probereme, v jakém stavu je dům, co už jste opravili a do kdy chcete prodat.</p></li>
       <li><h3>Projdeme si dům</h3><p>Pokud se opravy mohou vyplatit, domluvíme si prohlídku. Na místě ověříme rozsah prací a připravíme rozpočet.</p></li>
@@ -152,10 +160,13 @@
   </section>
   <section class="shell request-privacy" id="soukromi" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Jak nakládáme s vašimi údaji</h2>
+    <p id="public-intake-privacy">Poptávkový formulář je na této doméně vypnutý. Nepřijímáme zde jméno, telefon, adresu ani jiné údaje prostřednictvím formuláře. Informace o správci a podmínkách zpracování doplníme před jeho zpřístupněním.</p>
+    <div id="preview-intake-privacy" hidden>
     <p>REKO Reality použije vaše jméno, telefon, obec a případné doplňující informace se souhlasem, který dáváte při odeslání formuláře. Slouží k vyřízení poptávky a domluvě dalšího postupu. Neposíláme reklamní zprávy. Bez povinných údajů vám nemůžeme zavolat.</p>
     <p>Poptávku ukládáme v neveřejné databázi Cloudflare D1 v Evropské unii. Z aktivní evidence ji automaticky odstraníme při nejbližší denní kontrole po 90 dnech od přijetí.</p>
     <p>Pro odvolání souhlasu, přístup k údajům, jejich opravu, výmaz, omezení zpracování nebo přenositelnost nám řekněte při zpětném hovoru, co potřebujete, nebo svůj požadavek napište do poznámky v tomto formuláři. Pokud máte číslo původní poptávky, připojte ho. Obrátit se můžete také na <a href="https://uoou.gov.cz/">Úřad pro ochranu osobních údajů</a>.</p>
-    <a id="request-return" class="request-return" href="#request-form">Zpět k formuláři ↑</a>
+    <a id="request-return" class="request-return" href="#public-intake-notice">Zpět k formuláři ↑</a>
+    </div>
   </section>
 </main>
 <footer class="site-footer"><div class="shell"><div class="footer-grid">

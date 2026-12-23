@@ -1,8 +1,20 @@
 (() => {
   "use strict";
   const get = id => document.getElementById("request-" + id);
+  const template = document.getElementById("preview-request-template");
+  const legacyPreview = (location.origin === "https://majkpowa.github.io" && location.pathname.startsWith("/rekoreality/")) || location.origin === "http://127.0.0.1:4173" || location.origin === "http://localhost:4173";
+  // Fail closed on all other origins: contact controls remain in an inert template.
+  if (!legacyPreview || !template) return;
+  template.replaceWith(template.content.cloneNode(true));
   const form = get("form");
   if (!form) return;
+  document.getElementById("public-intake-notice").hidden = true;
+  document.getElementById("public-intake-intro").hidden = true;
+  document.getElementById("public-intake-privacy").hidden = true;
+  document.getElementById("preview-intake-intro").hidden = false;
+  document.getElementById("preview-intake-privacy").hidden = false;
+  get("return").setAttribute("href", "#request-form");
+  document.getElementById("request-process-title").textContent = "Co se stane po odeslání?";
 
   const steps = [get("house"), get("person")];
   const progress = form.querySelectorAll(".request-progress li");

@@ -1,4 +1,6 @@
 (() => {
+  const legacyPreview = (location.origin === "https://majkpowa.github.io" && location.pathname.startsWith("/rekoreality/")) || location.origin === "http://127.0.0.1:4173" || location.origin === "http://localhost:4173";
+  if (legacyPreview) document.getElementById("public-intake-banner")?.setAttribute("hidden", "");
   const button = document.querySelector('#burger');
   const menu = document.querySelector('#navsheet');
   const header = button.closest('header');
